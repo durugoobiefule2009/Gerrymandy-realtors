@@ -1,18 +1,27 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
-import { FiGrid, FiHome, FiLogOut, FiSettings } from 'react-icons/fi';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { FiActivity, FiBarChart2, FiGrid, FiHome, FiLogOut, FiPlusSquare, FiSettings } from 'react-icons/fi';
 import { ROUTES } from '../../constants/routes.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import BrandLogo from '../common/BrandLogo.jsx';
 import DashboardTopNav from './DashboardTopNav.jsx';
 
 const sidebarLinks = [
-  { to: ROUTES.DASHBOARD, label: 'Overview', icon: FiGrid },
+  { to: ROUTES.DASHBOARD, label: 'Dashboard', icon: FiGrid },
   { to: ROUTES.MANAGE_PROPERTIES, label: 'Properties', icon: FiHome },
+  { to: ROUTES.CREATE_PROPERTY, label: 'Add Property', icon: FiPlusSquare },
+  { to: ROUTES.MANAGE_LEADS, label: 'Leads', icon: FiActivity },
+  { to: ROUTES.ANALYTICS, label: 'Analytics', icon: FiBarChart2 },
   { to: ROUTES.COMPANY_SETTINGS, label: 'Settings', icon: FiSettings },
 ];
 
 function DashboardLayout() {
   const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    navigate(ROUTES.LOGIN, { replace: true });
+  };
 
   return (
     <div className="dashboard-layout">
@@ -36,7 +45,7 @@ function DashboardLayout() {
             ))}
           </ul>
         </nav>
-        <button className="dashboard-sidebar__logout" type="button" onClick={logout}>
+        <button className="dashboard-sidebar__logout" type="button" onClick={handleLogout}>
           <FiLogOut aria-hidden="true" />
           Logout
         </button>

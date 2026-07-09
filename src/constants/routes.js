@@ -10,6 +10,10 @@ export const ROUTES = {
   LOGIN: '/login',
   DASHBOARD: '/dashboard',
   MANAGE_PROPERTIES: '/dashboard/properties',
+  CREATE_PROPERTY: '/dashboard/properties/new',
+  EDIT_PROPERTY: '/dashboard/properties/:id/edit',
+  MANAGE_LEADS: '/dashboard/leads',
+  ANALYTICS: '/dashboard/analytics',
   COMPANY_SETTINGS: '/dashboard/settings',
   UNAUTHORIZED: '/unauthorized',
 };

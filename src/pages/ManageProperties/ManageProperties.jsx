@@ -1,29 +1,26 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { FiPlus } from 'react-icons/fi';
+import { FiHome, FiPlus } from 'react-icons/fi';
 import PropertiesTable from '../../components/dashboard/PropertiesTable.jsx';
-import PropertyForm, { emptyProperty } from '../../components/forms/PropertyForm.jsx';
 import Button from '../../components/ui/Button.jsx';
+import EmptyState from '../../components/ui/EmptyState.jsx';
+import FormStatus from '../../components/ui/FormStatus.jsx';
 import LoadingSpinner from '../../components/ui/LoadingSpinner.jsx';
-import Modal, { ConfirmModal } from '../../components/ui/Modal.jsx';
+import { ConfirmModal } from '../../components/ui/Modal.jsx';
 import Reveal from '../../components/ui/Reveal.jsx';
 import {
-  createProperty,
   deleteProperty,
   getAllPropertiesAdmin,
-  updateProperty,
+  toggleFeatured,
+  toggleSold,
 } from '../../services/propertyService.js';
+import { ROUTES } from '../../constants/routes.js';
 
 function ManageProperties() {
   const [properties, setProperties] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [formOpen, setFormOpen] = useState(false);
-  const [formData, setFormData] = useState(emptyProperty);
-  const [editingId, setEditingId] = useState(null);
-  const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [status, setStatus] = useState({ type: '', message: '' });
 
   const loadProperties = () => {
     setLoading(true);
@@ -36,55 +33,23 @@ function ManageProperties() {
     loadProperties();
   }, []);
 
-  useEffect(() => {
-    const editId = searchParams.get('edit');
-    if (editId && properties.length) {
-      const property = properties.find((p) => p.id === Number(editId));
-      if (property) {
-        setFormData(property);
-        setEditingId(property.id);
-        setFormOpen(true);
-      }
-    }
-  }, [searchParams, properties]);
-
-  const openCreate = () => {
-    setFormData(emptyProperty);
-    setEditingId(null);
-    setFormOpen(true);
-    setSearchParams({});
-  };
-
-  const closeForm = () => {
-    setFormOpen(false);
-    setFormData(emptyProperty);
-    setEditingId(null);
-    setSearchParams({});
-  };
-
-  const handleSave = async (event) => {
-    event.preventDefault();
-    setSaving(true);
+  const handleToggleFeatured = async (property) => {
+    setStatus({ type: '', message: '' });
     try {
-      const payload = {
-        ...formData,
-        priceValue: Number(formData.priceValue) || 0,
-        bedrooms: Number(formData.bedrooms),
-        bathrooms: Number(formData.bathrooms),
-        garage: Number(formData.garage),
-        sold: formData.sold,
-        availability: formData.sold ? 'sold' : 'available',
-        images: formData.image ? [formData.image] : [],
-      };
-      if (editingId) {
-        await updateProperty(editingId, payload);
-      } else {
-        await createProperty(payload);
-      }
-      closeForm();
+      await toggleFeatured(property.id);
       loadProperties();
-    } finally {
-      setSaving(false);
+    } catch {
+      setStatus({ type: 'error', message: 'Unable to update featured status.' });
+    }
+  };
+
+  const handleToggleSold = async (property) => {
+    setStatus({ type: '', message: '' });
+    try {
+      await toggleSold(property.id);
+      loadProperties();
+    } catch {
+      setStatus({ type: 'error', message: 'Unable to update sold status.' });
     }
   };
 
@@ -95,6 +60,7 @@ function ManageProperties() {
       await deleteProperty(deleteTarget.id);
       setDeleteTarget(null);
       loadProperties();
+      setStatus({ type: 'success', message: 'Property deleted successfully.' });
     } finally {
       setDeleting(false);
     }
@@ -106,25 +72,32 @@ function ManageProperties() {
     <div className="dashboard-page">
       <Reveal className="dashboard-page__header">
         <h2>Property Management</h2>
-        <Button variant="primary" onClick={openCreate}>
+        <Button to={ROUTES.CREATE_PROPERTY} variant="primary">
           <FiPlus aria-hidden="true" />
           Add Property
         </Button>
       </Reveal>
 
-      <Reveal as="section" className="dashboard-panel">
-        <PropertiesTable properties={properties} onDelete={setDeleteTarget} />
-      </Reveal>
+      <FormStatus status={status} />
 
-      <Modal isOpen={formOpen} onClose={closeForm} title={editingId ? 'Edit Property' : 'Add Property'}>
-        <PropertyForm
-          data={formData}
-          onChange={setFormData}
-          onSubmit={handleSave}
-          loading={saving}
-          submitLabel={editingId ? 'Update Property' : 'Create Property'}
-        />
-      </Modal>
+      <Reveal as="section" className="dashboard-panel">
+        {properties.length > 0 ? (
+          <PropertiesTable
+            properties={properties}
+            onDelete={setDeleteTarget}
+            onToggleFeatured={handleToggleFeatured}
+            onToggleSold={handleToggleSold}
+          />
+        ) : (
+          <EmptyState
+            icon={FiHome}
+            title="No properties yet"
+            description="Create the first property listing for the public website."
+            actionLabel="Add Property"
+            actionTo={ROUTES.CREATE_PROPERTY}
+          />
+        )}
+      </Reveal>
 
       <ConfirmModal
         isOpen={Boolean(deleteTarget)}

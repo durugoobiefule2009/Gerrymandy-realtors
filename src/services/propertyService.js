@@ -1,23 +1,102 @@
 import { properties as initialProperties } from '../data/properties.js';
+import { readStorage, writeStorage } from '../utils/storage.js';
 
-let propertiesStore = [...initialProperties];
+const PROPERTIES_KEY = 'gr_properties';
 
 function delay(ms = 500) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function getStore() {
+  return readStorage(PROPERTIES_KEY, initialProperties);
+}
+
+function setStore(value) {
+  return writeStorage(PROPERTIES_KEY, value);
+}
+
+function normalizeAmenities(amenities) {
+  if (Array.isArray(amenities)) return amenities.map((item) => String(item).trim()).filter(Boolean);
+  if (typeof amenities === 'string') {
+    return amenities
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
+function normalizeImages(data, existingProperty) {
+  const uploadedImages = Array.isArray(data.images) ? data.images.filter(Boolean) : null;
+  const urlImages =
+    typeof data.imageUrls === 'string'
+      ? data.imageUrls
+          .split('\n')
+          .map((item) => item.trim())
+          .filter(Boolean)
+      : [];
+  const mainImage = data.image ? [data.image] : [];
+  const images =
+    uploadedImages !== null
+      ? [...new Set([...mainImage, ...uploadedImages, ...urlImages])]
+      : [...new Set([...mainImage, ...(existingProperty.images || []), ...urlImages])];
+
+  return images.filter(Boolean);
+}
+
+function normalizeSpecifications(specifications = {}) {
+  return Object.entries(specifications).reduce((acc, [key, value]) => {
+    if (value === '' || value == null) return acc;
+    acc[key] = ['yearBuilt', 'floors', 'parking'].includes(key) ? Number(value) || value : value;
+    return acc;
+  }, {});
+}
+
+function buildPropertyPayload(data, existingProperty = {}) {
+  const bedrooms = Number(data.bedrooms ?? existingProperty.bedrooms) || 0;
+  const bathrooms = Number(data.bathrooms ?? existingProperty.bathrooms) || 0;
+  const garage = Number(data.garage ?? existingProperty.garage) || 0;
+  const priceValue = Number(data.priceValue ?? existingProperty.priceValue) || 0;
+  const sold =
+    data.sold !== undefined ? Boolean(data.sold) : data.status === 'Sold' || Boolean(existingProperty.sold);
+  const featured = data.featured !== undefined ? Boolean(data.featured) : Boolean(existingProperty.featured);
+  const images = normalizeImages(data, existingProperty);
+  const previousStatus = existingProperty.sold || existingProperty.status === 'Sold' ? 'For Sale' : existingProperty.status;
+  const status = sold ? 'Sold' : data.status && data.status !== 'Sold' ? data.status : previousStatus || 'For Sale';
+
+  return {
+    ...existingProperty,
+    ...data,
+    bedrooms,
+    bathrooms,
+    garage,
+    priceValue,
+    featured,
+    sold,
+    status,
+    availability: sold ? 'sold' : 'available',
+    image: data.image || images[0] || existingProperty.image || '',
+    images,
+    amenities: normalizeAmenities(data.amenities ?? existingProperty.amenities),
+    specifications: {
+      ...normalizeSpecifications(existingProperty.specifications || {}),
+      ...normalizeSpecifications(data.specifications || {}),
+    },
+  };
+}
+
 export async function getProperties(filters = {}) {
   await delay();
 
-  let results = [...propertiesStore];
+  let results = [...getStore()];
 
   if (filters.keyword) {
     const kw = filters.keyword.toLowerCase();
     results = results.filter(
       (p) =>
-        p.title.toLowerCase().includes(kw) ||
-        p.location.toLowerCase().includes(kw) ||
-        p.referenceNumber.toLowerCase().includes(kw),
+        String(p.title || '').toLowerCase().includes(kw) ||
+        String(p.location || '').toLowerCase().includes(kw) ||
+        String(p.referenceNumber || '').toLowerCase().includes(kw),
     );
   }
 
@@ -67,54 +146,70 @@ export async function getProperties(filters = {}) {
 
 export async function getPropertyById(id) {
   await delay(400);
-  const property = propertiesStore.find((p) => p.id === Number(id));
+  const property = getStore().find((p) => p.id === Number(id));
   if (!property) throw new Error('Property not found');
   return property;
 }
 
 export async function getAllPropertiesAdmin() {
   await delay(400);
-  return [...propertiesStore];
+  return [...getStore()];
 }
 
 export async function createProperty(data) {
   await delay(600);
+  const propertiesStore = getStore();
   const newId = Math.max(...propertiesStore.map((p) => p.id), 0) + 1;
-  const property = {
-    ...data,
-    id: newId,
-    referenceNumber: data.referenceNumber || `GR-NEW-${String(newId).padStart(3, '0')}`,
-    images: data.images?.length ? data.images : [data.image],
-  };
-  propertiesStore = [property, ...propertiesStore];
+  const property = buildPropertyPayload(
+    {
+      ...data,
+      id: newId,
+      referenceNumber: data.referenceNumber || `GR-NEW-${String(newId).padStart(3, '0')}`,
+      createdAt: new Date().toISOString(),
+    },
+    {},
+  );
+  setStore([property, ...propertiesStore]);
   return property;
 }
 
 export async function updateProperty(id, data) {
   await delay(600);
+  const propertiesStore = getStore();
   const index = propertiesStore.findIndex((p) => p.id === Number(id));
   if (index === -1) throw new Error('Property not found');
-  propertiesStore[index] = { ...propertiesStore[index], ...data };
+  propertiesStore[index] = buildPropertyPayload({ ...data, updatedAt: new Date().toISOString() }, propertiesStore[index]);
+  setStore(propertiesStore);
   return propertiesStore[index];
 }
 
 export async function deleteProperty(id) {
   await delay(500);
+  const propertiesStore = getStore();
   const index = propertiesStore.findIndex((p) => p.id === Number(id));
   if (index === -1) throw new Error('Property not found');
   const [removed] = propertiesStore.splice(index, 1);
+  setStore(propertiesStore);
   return removed;
+}
+
+export async function toggleFeatured(id) {
+  const property = await getPropertyById(id);
+  return updateProperty(id, { featured: !property.featured });
+}
+
+export async function toggleSold(id) {
+  const property = await getPropertyById(id);
+  return updateProperty(id, { sold: !property.sold });
 }
 
 export async function getDashboardStats() {
   await delay(400);
-  const all = propertiesStore;
+  const all = getStore();
   return {
     total: all.length,
     forSale: all.filter((p) => !p.sold).length,
     sold: all.filter((p) => p.sold).length,
     featured: all.filter((p) => p.featured).length,
-    inquiries: 24,
-    views: 1847,
   };
 }

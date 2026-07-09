@@ -1,11 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { defaultFilters } from '../components/property/PropertyFilters.jsx';
 import { getProperties } from '../services/propertyService.js';
 import { buildApiFilters } from '../utils/propertyFilters.js';
 
+function resolveInitialFilters(location) {
+  if (!location.state?.filters) return defaultFilters;
+  return { ...defaultFilters, ...location.state.filters };
+}
+
 export default function usePropertySearch() {
-  const [filters, setFilters] = useState(defaultFilters);
-  const [appliedFilters, setAppliedFilters] = useState(defaultFilters);
+  const location = useLocation();
+  const [filters, setFilters] = useState(() => resolveInitialFilters(location));
+  const [appliedFilters, setAppliedFilters] = useState(() => resolveInitialFilters(location));
   const [page, setPage] = useState(1);
   const [result, setResult] = useState({ data: [], total: 0, totalPages: 1 });
   const [loading, setLoading] = useState(true);
@@ -23,6 +30,14 @@ export default function usePropertySearch() {
   useEffect(() => {
     fetchProperties();
   }, [fetchProperties]);
+
+  useEffect(() => {
+    if (!location.state?.filters) return;
+    const nextFilters = resolveInitialFilters(location);
+    setFilters(nextFilters);
+    setAppliedFilters(nextFilters);
+    setPage(1);
+  }, [location.state]);
 
   const handleSubmit = (event) => {
     event.preventDefault();

@@ -6,6 +6,7 @@ import Reveal from '../ui/Reveal.jsx';
 import Select from '../ui/Select.jsx';
 import Textarea from '../ui/Textarea.jsx';
 import useForm from '../../hooks/useForm.js';
+import { recordWhatsAppClick } from '../../services/analyticsService.js';
 import { submitInspectionRequest } from '../../services/leadService.js';
 import { buildInspectionMessage, buildWhatsAppUrl } from '../../utils/whatsapp.js';
 
@@ -59,7 +60,13 @@ function InspectionRequestForm({ propertyTitle = '', properties = [] }) {
           <FiCalendar aria-hidden="true" />
           {loading ? 'Submitting...' : 'Request Inspection'}
         </Button>
-        <Button href={buildWhatsAppUrl(buildInspectionMessage(form))} variant="outline" target="_blank" rel="noreferrer">
+        <Button
+          href={buildWhatsAppUrl(buildInspectionMessage(form))}
+          variant="outline"
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => recordWhatsAppClick('inspection_form')}
+        >
           WhatsApp Instead
         </Button>
       </div>

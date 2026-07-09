@@ -1,6 +1,7 @@
 import { FaWhatsapp } from 'react-icons/fa6';
 import Button from '../ui/Button.jsx';
 import Reveal from '../ui/Reveal.jsx';
+import { recordWhatsAppClick } from '../../services/analyticsService.js';
 import { buildWhatsAppUrl } from '../../utils/whatsapp.js';
 
 function CTA() {
@@ -25,6 +26,7 @@ function CTA() {
             target="_blank"
             rel="noreferrer"
             aria-label="Schedule an inspection on WhatsApp"
+            onClick={() => recordWhatsAppClick('home_cta')}
           >
             <FaWhatsapp aria-hidden="true" />
             Chat on WhatsApp

@@ -317,6 +317,16 @@
   transform: scaleX(1);
 }
 
+.navbar__actions {
+  display: grid;
+  gap: 10px;
+}
+
+.navbar__actions .btn {
+  justify-content: center;
+  width: 100%;
+}
+
 /* Hero */
 .hero {
   min-height: 660px;
@@ -1241,6 +1251,16 @@
 
   .navbar__links a {
     padding: 0 0 9px;
+  }
+
+  .navbar__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+
+  .navbar__actions .btn {
+    width: auto;
   }
 
   .hero {

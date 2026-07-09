@@ -6,6 +6,7 @@ import Reveal from '../ui/Reveal.jsx';
 import Select from '../ui/Select.jsx';
 import Textarea from '../ui/Textarea.jsx';
 import useForm from '../../hooks/useForm.js';
+import { recordWhatsAppClick } from '../../services/analyticsService.js';
 import { submitContactForm } from '../../services/leadService.js';
 import { buildContactMessage, buildWhatsAppUrl } from '../../utils/whatsapp.js';
 
@@ -46,7 +47,13 @@ function ContactForm() {
           <FiSend aria-hidden="true" />
           {loading ? 'Sending...' : 'Send Message'}
         </Button>
-        <Button href={buildWhatsAppUrl(buildContactMessage(form))} variant="outline" target="_blank" rel="noreferrer">
+        <Button
+          href={buildWhatsAppUrl(buildContactMessage(form))}
+          variant="outline"
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => recordWhatsAppClick('contact_form')}
+        >
           Send via WhatsApp
         </Button>
       </div>

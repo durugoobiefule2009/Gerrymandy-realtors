@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import ContactForm from '../../components/forms/ContactForm.jsx';
 import InspectionRequestForm from '../../components/forms/InspectionRequestForm.jsx';
 import ContactInfo from '../../components/common/ContactInfo.jsx';
@@ -6,9 +7,15 @@ import PageHero from '../../components/ui/PageHero.jsx';
 import PageSection from '../../components/ui/PageSection.jsx';
 import Reveal from '../../components/ui/Reveal.jsx';
 import { DEFAULT_COORDINATES, IMAGES } from '../../data/images.js';
-import { properties } from '../../data/properties.js';
+import { getAllPropertiesAdmin } from '../../services/propertyService.js';
 
 function Contact() {
+  const [availableProperties, setAvailableProperties] = useState([]);
+
+  useEffect(() => {
+    getAllPropertiesAdmin().then((items) => setAvailableProperties(items.filter((property) => !property.sold)));
+  }, []);
+
   return (
     <>
       <PageHero
@@ -43,7 +50,7 @@ function Contact() {
             <h2 id="inspection-title">Schedule an Inspection</h2>
             <p>Book a property viewing at your convenience. Our team will confirm via WhatsApp.</p>
           </Reveal>
-          <InspectionRequestForm properties={properties.filter((p) => !p.sold)} />
+          <InspectionRequestForm properties={availableProperties} />
         </div>
       </PageSection>
     </>

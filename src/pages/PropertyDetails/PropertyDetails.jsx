@@ -13,6 +13,7 @@ import LoadingSpinner from '../../components/ui/LoadingSpinner.jsx';
 import Button from '../../components/ui/Button.jsx';
 import Reveal from '../../components/ui/Reveal.jsx';
 import { ROUTES } from '../../constants/routes.js';
+import { recordPropertyView } from '../../services/analyticsService.js';
 import { getPropertyById } from '../../services/propertyService.js';
 
 function PropertyDetails() {
@@ -25,7 +26,10 @@ function PropertyDetails() {
   useEffect(() => {
     setLoading(true);
     getPropertyById(id)
-      .then(setProperty)
+      .then((data) => {
+        setProperty(data);
+        recordPropertyView(data.id);
+      })
       .catch(() => setError('Property not found'))
       .finally(() => setLoading(false));
   }, [id]);

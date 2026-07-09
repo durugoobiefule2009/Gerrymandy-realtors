@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { FiGrid, FiLock, FiMenu, FiX } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa6';
 import { NAV_LINKS, ROUTES } from '../../constants/routes.js';
+import { useAuth } from '../../context/AuthContext.jsx';
 import BrandLogo from '../common/BrandLogo.jsx';
 import Button from '../ui/Button.jsx';
 
@@ -10,7 +11,9 @@ function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const { isAuthenticated } = useAuth();
   const isHome = location.pathname === ROUTES.HOME;
+  const AdminIcon = isAuthenticated ? FiGrid : FiLock;
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
@@ -71,10 +74,21 @@ function Navbar() {
             })}
           </ul>
 
-          <Button to={ROUTES.CONTACT} variant="primary" size="small" onClick={closeMenu}>
-            <FaWhatsapp aria-hidden="true" />
-            Schedule Inspection
-          </Button>
+          <div className="navbar__actions">
+            <Button
+              to={isAuthenticated ? ROUTES.DASHBOARD : ROUTES.LOGIN}
+              variant="outline"
+              size="small"
+              onClick={closeMenu}
+            >
+              <AdminIcon aria-hidden="true" />
+              {isAuthenticated ? 'Dashboard' : 'Login'}
+            </Button>
+            <Button to={ROUTES.CONTACT} variant="primary" size="small" onClick={closeMenu}>
+              <FaWhatsapp aria-hidden="true" />
+              Schedule Inspection
+            </Button>
+          </div>
         </div>
       </nav>
     </header>

@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
-import { FiEdit2, FiTrash2 } from 'react-icons/fi';
+import { FiCheckCircle, FiEdit2, FiRefreshCcw, FiStar, FiTrash2 } from 'react-icons/fi';
 import Badge from '../ui/Badge.jsx';
 import { ROUTES } from '../../constants/routes.js';
 
-function PropertiesTable({ properties, onDelete }) {
+function PropertiesTable({ properties, onDelete, onToggleFeatured, onToggleSold }) {
+  const hasActions = Boolean(onDelete || onToggleFeatured || onToggleSold);
+
   return (
     <div className="properties-table-wrap">
       <table className="properties-table">
@@ -14,7 +16,7 @@ function PropertiesTable({ properties, onDelete }) {
             <th>Price</th>
             <th>Status</th>
             <th>Featured</th>
-            <th>Actions</th>
+            {hasActions && <th>Actions</th>}
           </tr>
         </thead>
         <tbody>
@@ -22,7 +24,7 @@ function PropertiesTable({ properties, onDelete }) {
             <tr key={property.id}>
               <td>
                 <div className="properties-table__property">
-                  <img src={property.image} alt="" />
+                  <img src={property.image || property.images?.[0]} alt="" />
                   <div>
                     <strong>{property.title}</strong>
                     <small>{property.referenceNumber}</small>
@@ -35,16 +37,51 @@ function PropertiesTable({ properties, onDelete }) {
                 {property.sold ? <Badge tone="dark">Sold</Badge> : <Badge>{property.status}</Badge>}
               </td>
               <td>{property.featured ? 'Yes' : 'No'}</td>
-              <td>
-                <div className="properties-table__actions">
-                  <Link to={`${ROUTES.MANAGE_PROPERTIES}?edit=${property.id}`} aria-label={`Edit ${property.title}`}>
-                    <FiEdit2 aria-hidden="true" />
-                  </Link>
-                  <button type="button" aria-label={`Delete ${property.title}`} onClick={() => onDelete(property)}>
-                    <FiTrash2 aria-hidden="true" />
-                  </button>
-                </div>
-              </td>
+              {hasActions && (
+                <td>
+                  <div className="properties-table__actions">
+                    <Link
+                      to={ROUTES.EDIT_PROPERTY.replace(':id', String(property.id))}
+                      aria-label={`Edit ${property.title}`}
+                      title="Edit property"
+                    >
+                      <FiEdit2 aria-hidden="true" />
+                    </Link>
+                    {onToggleFeatured && (
+                      <button
+                        type="button"
+                        className={property.featured ? 'is-active' : ''}
+                        aria-label={`${property.featured ? 'Remove featured' : 'Mark featured'} ${property.title}`}
+                        title={property.featured ? 'Remove featured' : 'Mark featured'}
+                        onClick={() => onToggleFeatured(property)}
+                      >
+                        <FiStar aria-hidden="true" />
+                      </button>
+                    )}
+                    {onToggleSold && (
+                      <button
+                        type="button"
+                        className={property.sold ? 'is-active' : ''}
+                        aria-label={`${property.sold ? 'Mark available' : 'Mark sold'} ${property.title}`}
+                        title={property.sold ? 'Mark available' : 'Mark sold'}
+                        onClick={() => onToggleSold(property)}
+                      >
+                        {property.sold ? <FiRefreshCcw aria-hidden="true" /> : <FiCheckCircle aria-hidden="true" />}
+                      </button>
+                    )}
+                    {onDelete && (
+                      <button
+                        type="button"
+                        aria-label={`Delete ${property.title}`}
+                        title="Delete property"
+                        onClick={() => onDelete(property)}
+                      >
+                        <FiTrash2 aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </td>
+              )}
             </tr>
           ))}
         </tbody>
