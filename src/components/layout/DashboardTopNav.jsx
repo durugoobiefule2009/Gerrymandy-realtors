@@ -1,4 +1,5 @@
 import { useAuth } from '../../context/AuthContext.jsx';
+import OptimizedImage from '../common/OptimizedImage.jsx';
 import { IMAGES } from '../../data/images.js';
 
 function DashboardTopNav() {
@@ -11,7 +12,7 @@ function DashboardTopNav() {
         <h1>Welcome back, {user?.name || 'Admin'}</h1>
       </div>
       <div className="dashboard-topnav__avatar">
-        <img src={IMAGES.adminAvatar} alt={`${user?.name || 'Admin'} profile`} />
+        <OptimizedImage src={IMAGES.adminAvatar} alt={`${user?.name || 'Admin'} profile`} width={80} loading="lazy" />
       </div>
     </header>
   );

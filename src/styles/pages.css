@@ -12,9 +12,14 @@
 }
 
 .page-hero__media {
-  background-position: center;
-  background-size: cover;
+  overflow: hidden;
   transform: scale(1.04);
+}
+
+.page-hero__media-image {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
 }
 
 .page-hero__overlay {

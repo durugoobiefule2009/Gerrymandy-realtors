@@ -3,6 +3,7 @@ import { ROUTES } from '../../constants/routes.js';
 import { companyInfo } from '../../data/company.js';
 import { IMAGES } from '../../data/images.js';
 import AboutHighlights from '../common/AboutHighlights.jsx';
+import OptimizedImage from '../common/OptimizedImage.jsx';
 import Button from '../ui/Button.jsx';
 import Reveal from '../ui/Reveal.jsx';
 
@@ -22,9 +23,11 @@ function AboutPreview() {
         </Reveal>
 
         <Reveal className="about-preview__image">
-          <img
+          <OptimizedImage
             src={IMAGES.aboutOffice}
             alt="Gerrymandy Realtors premium office reception"
+            widths={[480, 720, 960]}
+            sizes="(max-width: 768px) 100vw, 45vw"
             loading="lazy"
           />
           <div className="about-preview__note">

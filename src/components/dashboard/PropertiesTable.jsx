@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FiCheckCircle, FiEdit2, FiRefreshCcw, FiStar, FiTrash2 } from 'react-icons/fi';
 import Badge from '../ui/Badge.jsx';
+import OptimizedImage from '../common/OptimizedImage.jsx';
 import { ROUTES } from '../../constants/routes.js';
 
 function PropertiesTable({ properties, onDelete, onToggleFeatured, onToggleSold }) {
@@ -24,7 +25,12 @@ function PropertiesTable({ properties, onDelete, onToggleFeatured, onToggleSold 
             <tr key={property.id}>
               <td>
                 <div className="properties-table__property">
-                  <img src={property.image || property.images?.[0]} alt="" />
+                  <OptimizedImage
+                    src={property.image || property.images?.[0]}
+                    alt=""
+                    width={72}
+                    loading="lazy"
+                  />
                   <div>
                     <strong>{property.title}</strong>
                     <small>{property.referenceNumber}</small>

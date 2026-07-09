@@ -1,4 +1,5 @@
 import { FaQuoteLeft } from 'react-icons/fa6';
+import OptimizedImage from './OptimizedImage.jsx';
 import Reveal from '../ui/Reveal.jsx';
 
 function TestimonialList({ items, showDots = false }) {
@@ -10,7 +11,7 @@ function TestimonialList({ items, showDots = false }) {
             {item.variant === 'home' ? (
               <FaQuoteLeft className="testimonial-card__quote" aria-hidden="true" />
             ) : (
-              <img className="testimonial-card__avatar" src={item.avatar} alt="" />
+              <OptimizedImage className="testimonial-card__avatar" src={item.avatar} alt="" width={80} loading="lazy" />
             )}
             <blockquote>{item.quote}</blockquote>
             <figcaption>

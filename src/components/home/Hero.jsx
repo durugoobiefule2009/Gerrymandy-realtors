@@ -1,12 +1,24 @@
 import { FiArrowRight, FiCalendar } from 'react-icons/fi';
 import Button from '../ui/Button.jsx';
+import OptimizedImage from '../common/OptimizedImage.jsx';
 import Reveal from '../ui/Reveal.jsx';
 import Stats from './Stats.jsx';
+import { IMAGES } from '../../data/images.js';
 
 function Hero() {
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
-      <div className="hero__media" aria-hidden="true" />
+      <div className="hero__media" aria-hidden="true">
+        <OptimizedImage
+          src={IMAGES.hero}
+          alt=""
+          className="hero__media-image"
+          widths={[640, 960, 1280, 1600]}
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+        />
+      </div>
       <div className="hero__overlay" aria-hidden="true" />
 
       <div className="container hero__content">

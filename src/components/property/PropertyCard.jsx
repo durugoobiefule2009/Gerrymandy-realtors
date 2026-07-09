@@ -1,16 +1,26 @@
 import { Link } from 'react-router-dom';
 import Badge from '../ui/Badge.jsx';
 import Reveal from '../ui/Reveal.jsx';
+import OptimizedImage from '../common/OptimizedImage.jsx';
 import { ROUTES } from '../../constants/routes.js';
 import PropertyMeta from './PropertyMeta.jsx';
 import StatusBadge from './StatusBadge.jsx';
+
+const CARD_WIDTHS = [400, 640, 800];
+const CARD_SIZES = '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 32vw';
 
 function PropertyCard({ property, delay }) {
   return (
     <Reveal as="article" className="property-card" delay={delay}>
       <Link to={`${ROUTES.PROPERTIES}/${property.id}`} className="property-card__link">
         <div className="property-card__media">
-          <img src={property.image} alt={`${property.title} in ${property.location}`} loading="lazy" />
+          <OptimizedImage
+            src={property.image}
+            alt={`${property.title} in ${property.location}`}
+            widths={CARD_WIDTHS}
+            sizes={CARD_SIZES}
+            loading="lazy"
+          />
           <div className="property-card__badges">
             {property.featured && <Badge>Featured</Badge>}
             <StatusBadge status={property.status} sold={property.sold} />

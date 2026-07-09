@@ -1,5 +1,6 @@
 import { FiArrowRight } from 'react-icons/fi';
 import AboutHighlights from '../../components/common/AboutHighlights.jsx';
+import OptimizedImage from '../../components/common/OptimizedImage.jsx';
 import TestimonialList from '../../components/common/TestimonialList.jsx';
 import Button from '../../components/ui/Button.jsx';
 import PageHero from '../../components/ui/PageHero.jsx';
@@ -33,7 +34,13 @@ function About() {
             <AboutHighlights />
           </div>
           <Reveal className="about-preview__image">
-            <img src={IMAGES.aboutOffice} alt="Gerrymandy Realtors office" loading="lazy" />
+            <OptimizedImage
+              src={IMAGES.aboutOffice}
+              alt="Gerrymandy Realtors office"
+              widths={[480, 720, 960]}
+              sizes="(max-width: 768px) 100vw, 45vw"
+              loading="lazy"
+            />
           </Reveal>
         </div>
       </PageSection>

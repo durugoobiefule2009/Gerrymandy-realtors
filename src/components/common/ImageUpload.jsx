@@ -1,23 +1,17 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { FiUploadCloud, FiX } from 'react-icons/fi';
-
-function readFile(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
+import OptimizedImage from './OptimizedImage.jsx';
+import { compressImage } from '../../utils/images.js';
 
 function ImageUpload({
   label = 'Upload Images',
-  hint = 'PNG, JPG, or WebP.',
+  hint = 'PNG, JPG, or WebP. Images are compressed for faster mobile loading.',
   value = [],
   onChange,
   multiple = true,
 }) {
   const inputId = useId();
+  const [uploading, setUploading] = useState(false);
   const images = Array.isArray(value) ? value.filter(Boolean) : value ? [value] : [];
 
   const updateImages = (nextImages) => {
@@ -28,8 +22,14 @@ function ImageUpload({
   const handleFiles = async (fileList) => {
     const files = Array.from(fileList || []).filter((file) => file.type.startsWith('image/'));
     if (!files.length) return;
-    const uploaded = await Promise.all(files.map(readFile));
-    updateImages(multiple ? [...images, ...uploaded] : uploaded.slice(0, 1));
+
+    setUploading(true);
+    try {
+      const uploaded = await Promise.all(files.map((file) => compressImage(file)));
+      updateImages(multiple ? [...images, ...uploaded] : uploaded.slice(0, 1));
+    } finally {
+      setUploading(false);
+    }
   };
 
   const handleChange = async (event) => {
@@ -56,7 +56,7 @@ function ImageUpload({
         onDrop={handleDrop}
       >
         <FiUploadCloud aria-hidden="true" />
-        <p>Drag and drop images here or browse files</p>
+        <p>{uploading ? 'Compressing images...' : 'Drag and drop images here or browse files'}</p>
         <span>{hint}</span>
       </label>
       <input
@@ -66,12 +66,13 @@ function ImageUpload({
         accept="image/*"
         multiple={multiple}
         onChange={handleChange}
+        disabled={uploading}
       />
       {images.length > 0 && (
         <div className="image-upload-ui__previews" aria-label="Uploaded image previews">
           {images.map((image, index) => (
-            <div className="image-upload-ui__preview" key={`${image}-${index}`}>
-              <img src={image} alt={`Uploaded preview ${index + 1}`} />
+            <div className="image-upload-ui__preview" key={`${image.slice(0, 32)}-${index}`}>
+              <OptimizedImage src={image} alt={`Uploaded preview ${index + 1}`} width={240} loading="lazy" />
               <button type="button" aria-label={`Remove uploaded image ${index + 1}`} onClick={() => handleRemove(image)}>
                 <FiX aria-hidden="true" />
               </button>

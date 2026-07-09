@@ -1,4 +1,8 @@
 import { useId, useState } from 'react';
+import OptimizedImage from '../common/OptimizedImage.jsx';
+
+const MAIN_WIDTHS = [480, 768, 1024, 1200];
+const MAIN_SIZES = '(max-width: 768px) 100vw, 66vw';
 
 function PropertyGallery({ images, title }) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -10,7 +14,14 @@ function PropertyGallery({ images, title }) {
   return (
     <div className="property-gallery">
       <div className="property-gallery__main" id={`${galleryId}-main`}>
-        <img src={gallery[activeIndex]} alt={`${title} - image ${activeIndex + 1} of ${gallery.length}`} />
+        <OptimizedImage
+          src={gallery[activeIndex]}
+          alt={`${title} - image ${activeIndex + 1} of ${gallery.length}`}
+          widths={MAIN_WIDTHS}
+          sizes={MAIN_SIZES}
+          loading="eager"
+          fetchPriority="high"
+        />
       </div>
       {gallery.length > 1 && (
         <div className="property-gallery__thumbs" role="tablist" aria-label={`${title} images`}>
@@ -18,7 +29,7 @@ function PropertyGallery({ images, title }) {
             const tabId = `${galleryId}-tab-${index}`;
             return (
               <button
-                key={src}
+                key={`${src}-${index}`}
                 id={tabId}
                 type="button"
                 role="tab"
@@ -29,7 +40,7 @@ function PropertyGallery({ images, title }) {
                 className={index === activeIndex ? 'is-active' : ''}
                 onClick={() => setActiveIndex(index)}
               >
-                <img src={src} alt="" />
+                <OptimizedImage src={src} alt="" width={120} loading="lazy" />
               </button>
             );
           })}
