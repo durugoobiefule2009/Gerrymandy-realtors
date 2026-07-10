@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Link } from 'react-router-dom';
 import Badge from '../ui/Badge.jsx';
 import Reveal from '../ui/Reveal.jsx';
@@ -42,4 +43,4 @@ function PropertyCard({ property, delay }) {
   );
 }
 
-export default PropertyCard;
+export default memo(PropertyCard);

@@ -34,9 +34,22 @@ export function isLocalPropertyImage(url) {
   return Boolean(url && (url.includes('property-images/') || url.includes('/property-images/')));
 }
 
+function localImageVariant(url, width = 800) {
+  const resolved = assetUrl(url);
+  const match = resolved.match(/^(.*\/image\d+)-(\d+)\.webp$/);
+  if (!match) return resolved;
+
+  const [, base] = match;
+  const candidateWidths = [400, 640, 960, 1200];
+  const targetWidth = Math.max(1, Number(width) || 800);
+  const selectedWidth = candidateWidths.find((candidate) => candidate >= targetWidth) || candidateWidths.at(-1);
+
+  return `${base}-${selectedWidth}.webp`;
+}
+
 export function imageUrl(url, { width = 800, quality = 72 } = {}) {
   if (!url) return IMAGE_PLACEHOLDER;
-  if (isLocalPropertyImage(url)) return assetUrl(url);
+  if (isLocalPropertyImage(url)) return localImageVariant(url, width);
   if (!isOptimizableUrl(url)) return assetUrl(url);
 
   const base = url.split('?')[0];

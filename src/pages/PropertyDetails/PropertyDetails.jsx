@@ -102,7 +102,12 @@ function PropertyDetails() {
 
           <div className="property-details__grid">
             <Reveal className="property-details__gallery">
-              <PropertyGallery images={property.images} title={property.title} />
+              <PropertyGallery
+                images={property.images}
+                title={property.title}
+                imageWidth={property.imageWidth || 1200}
+                imageHeight={property.imageHeight || 800}
+              />
             </Reveal>
             <Reveal className="property-details__sidebar">
               <PropertyInformation property={property} />

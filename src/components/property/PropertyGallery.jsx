@@ -7,7 +7,7 @@ const MAIN_WIDTHS = [480, 768, 1024, 1200];
 const MAIN_SIZES = '(max-width: 768px) 100vw, 66vw';
 const FULL_WIDTHS = [768, 1024, 1440, 1920];
 
-function PropertyGallery({ images, title }) {
+function PropertyGallery({ images, title, imageWidth = 1200, imageHeight = 800 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   const galleryId = useId();
@@ -52,6 +52,8 @@ function PropertyGallery({ images, title }) {
             alt={activeAlt}
             widths={MAIN_WIDTHS}
             sizes={MAIN_SIZES}
+            width={imageWidth}
+            height={imageHeight}
             loading="eager"
             fetchPriority="high"
           />
@@ -150,6 +152,8 @@ function PropertyGallery({ images, title }) {
               alt={activeAlt}
               widths={FULL_WIDTHS}
               sizes="100vw"
+              width={imageWidth}
+              height={imageHeight}
               loading="eager"
               className="gallery-lightbox__image"
             />

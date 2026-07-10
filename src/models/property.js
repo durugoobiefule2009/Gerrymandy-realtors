@@ -81,6 +81,9 @@ export function normalizeProperty(raw = {}, index = 0) {
     firstDefined(raw, ['area', 'landSize', 'land_size', 'size', 'squareMeters'], ''),
   ).trim();
 
+  const imageWidth = toNumber(firstDefined(raw, ['imageWidth', 'width']), null);
+  const imageHeight = toNumber(firstDefined(raw, ['imageHeight', 'height']), null);
+
   const images = (() => {
     const list = toList(firstDefined(raw, ['images', 'gallery', 'photos'], []));
     const main = firstDefined(raw, ['image', 'thumbnail', 'coverImage']);
@@ -129,11 +132,15 @@ export function normalizeProperty(raw = {}, index = 0) {
     sold,
     image: firstDefined(raw, ['image', 'thumbnail'], images[0] || ''),
     images,
+    imageWidth: imageWidth ?? undefined,
+    imageHeight: imageHeight ?? undefined,
     description: String(firstDefined(raw, ['description', 'details', 'summary'], '')).trim(),
     amenities: toList(firstDefined(raw, ['amenities', 'features', 'facilities'], [])),
     specifications:
       raw.specifications && typeof raw.specifications === 'object' ? raw.specifications : {},
     coordinates,
+    sourceUrl: String(firstDefined(raw, ['sourceUrl', 'url'], '')).trim(),
+    scrapeMeta: raw.scrapeMeta && typeof raw.scrapeMeta === 'object' ? raw.scrapeMeta : null,
     createdAt: firstDefined(raw, ['createdAt', 'created_at', 'datePosted']) || null,
   };
 }
