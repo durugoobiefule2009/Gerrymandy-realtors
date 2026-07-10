@@ -1,0 +1,11 @@
+# Gerrymandy Realtors — robots.txt
+User-agent: *
+Allow: /
+
+# Keep admin/auth areas out of the index
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+Disallow: /unauthorized
+
+Sitemap: https://gerrymandyrealtors.com/sitemap.xml

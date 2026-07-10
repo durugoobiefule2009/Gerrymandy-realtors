@@ -3,6 +3,8 @@ import PageSection from '../../components/ui/PageSection.jsx';
 import Reveal from '../../components/ui/Reveal.jsx';
 import SectionTitle from '../../components/ui/SectionTitle.jsx';
 import Button from '../../components/ui/Button.jsx';
+import SEO from '../../components/seo/SEO.jsx';
+import { breadcrumbSchema } from '../../utils/jsonLd.js';
 import { ROUTES } from '../../constants/routes.js';
 import { IMAGES } from '../../data/images.js';
 import { services } from '../../data/services.js';
@@ -10,6 +12,16 @@ import { services } from '../../data/services.js';
 function Services() {
   return (
     <>
+      <SEO
+        title="Our Services"
+        description="From verified listings to investment advisory, Gerrymandy Realtors delivers end-to-end property solutions across Port Harcourt and Lagos."
+        path={ROUTES.SERVICES}
+        keywords={['real estate services Nigeria', 'property advisory', 'investment advisory Port Harcourt']}
+        jsonLd={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: ROUTES.SERVICES },
+        ])}
+      />
       <PageHero
         eyebrow="Our Services"
         title="Professional Real Estate Services"

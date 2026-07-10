@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
-import PropertyForm, { emptyProperty } from '../../components/forms/PropertyForm.jsx';
+import PropertyForm from '../../components/forms/PropertyForm.jsx';
+import { emptyPropertyForm } from '../../models/property.js';
 import Button from '../../components/ui/Button.jsx';
 import FormStatus from '../../components/ui/FormStatus.jsx';
 import LoadingSpinner from '../../components/ui/LoadingSpinner.jsx';
@@ -12,7 +13,7 @@ import { getPropertyById, updateProperty } from '../../services/propertyService.
 function EditProperty() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [formData, setFormData] = useState(emptyProperty);
+  const [formData, setFormData] = useState(emptyPropertyForm);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState({ type: '', message: '' });
@@ -20,7 +21,7 @@ function EditProperty() {
   useEffect(() => {
     setLoading(true);
     getPropertyById(id)
-      .then((property) => setFormData({ ...emptyProperty, ...property, imageUrls: '' }))
+      .then((property) => setFormData({ ...emptyPropertyForm(), ...property, imageUrls: '' }))
       .catch(() => setStatus({ type: 'error', message: 'Property not found.' }))
       .finally(() => setLoading(false));
   }, [id]);

@@ -6,6 +6,9 @@ import MapsEmbed from '../../components/common/MapsEmbed.jsx';
 import PageHero from '../../components/ui/PageHero.jsx';
 import PageSection from '../../components/ui/PageSection.jsx';
 import Reveal from '../../components/ui/Reveal.jsx';
+import SEO from '../../components/seo/SEO.jsx';
+import { breadcrumbSchema } from '../../utils/jsonLd.js';
+import { ROUTES } from '../../constants/routes.js';
 import { DEFAULT_COORDINATES, IMAGES } from '../../data/images.js';
 import { getAllPropertiesAdmin } from '../../services/propertyService.js';
 
@@ -18,6 +21,16 @@ function Contact() {
 
   return (
     <>
+      <SEO
+        title="Contact Us"
+        description="Reach the Gerrymandy Realtors team for property inquiries, inspections, and investment advisory in Port Harcourt and Lagos."
+        path={ROUTES.CONTACT}
+        keywords={['contact Gerrymandy Realtors', 'real estate contact Port Harcourt', 'schedule property inspection']}
+        jsonLd={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Contact', path: ROUTES.CONTACT },
+        ])}
+      />
       <PageHero
         eyebrow="Contact Us"
         title="Get in Touch"

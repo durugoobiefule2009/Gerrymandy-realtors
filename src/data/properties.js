@@ -1,3 +1,12 @@
+// Property listings dataset — SINGLE SWAP POINT.
+//
+// To import scraped data from the old Gerrymandy Realtors website, replace the
+// `properties` array below with your scraped JSON. No component or service
+// changes are required: propertyService.js normalizes every record automatically
+// via src/models/property.js.
+//
+// Also exported here: propertyTypes, locations, priceRanges (used by filters).
+
 export const properties = [
   {
     id: 1,
@@ -406,6 +415,10 @@ export const properties = [
   },
 ];
 
+// Note: `properties` above is the raw seed. The app reads listings through
+// propertyService, which normalizes every record via src/models/property.js.
+// To import scraped data, replace the `properties` array with the scraped JSON
+// (the model tolerates alternate field names) — nothing else needs to change.
 export const featuredProperties = properties.filter((p) => p.featured);
 
 export const propertyTypes = ['Duplex', 'Mansion', 'Terrace', 'Penthouse', 'Apartment', 'Villa', 'Land'];
@@ -415,4 +428,12 @@ export const priceRanges = [
   { label: '₦100M - ₦250M', min: 100000000, max: 250000000 },
   { label: '₦250M - ₦500M', min: 250000000, max: 500000000 },
   { label: '₦500M+', min: 500000000, max: Infinity },
+];
+
+// Land / floor area ranges in square metres, used by the property search.
+export const landSizeRanges = [
+  { label: 'Under 200 sqm', min: 0, max: 200 },
+  { label: '200 - 400 sqm', min: 200, max: 400 },
+  { label: '400 - 600 sqm', min: 400, max: 600 },
+  { label: '600 sqm+', min: 600, max: Infinity },
 ];

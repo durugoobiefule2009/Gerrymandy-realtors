@@ -7,6 +7,9 @@ import Pagination from '../../components/ui/Pagination.jsx';
 import LoadingSpinner from '../../components/ui/LoadingSpinner.jsx';
 import EmptyState from '../../components/ui/EmptyState.jsx';
 import Reveal from '../../components/ui/Reveal.jsx';
+import SEO from '../../components/seo/SEO.jsx';
+import { breadcrumbSchema, propertyListSchema } from '../../utils/jsonLd.js';
+import { ROUTES } from '../../constants/routes.js';
 import { IMAGES } from '../../data/images.js';
 import usePropertySearch from '../../hooks/usePropertySearch.js';
 
@@ -15,6 +18,19 @@ function Properties() {
 
   return (
     <>
+      <SEO
+        title="Properties for Sale"
+        description="Browse verified luxury homes, duplexes, mansions, apartments and land for sale across Port Harcourt and Lagos."
+        path={ROUTES.PROPERTIES}
+        keywords={['properties for sale Nigeria', 'houses Port Harcourt', 'houses Lagos', 'luxury homes for sale']}
+        jsonLd={[
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Properties', path: ROUTES.PROPERTIES },
+          ]),
+          propertyListSchema(result.data),
+        ]}
+      />
       <PageHero
         eyebrow="Properties"
         title="Explore Verified Luxury Listings"

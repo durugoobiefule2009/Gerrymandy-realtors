@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
-import PropertyForm, { emptyProperty } from '../../components/forms/PropertyForm.jsx';
+import PropertyForm from '../../components/forms/PropertyForm.jsx';
+import { emptyPropertyForm } from '../../models/property.js';
 import Button from '../../components/ui/Button.jsx';
 import FormStatus from '../../components/ui/FormStatus.jsx';
 import Reveal from '../../components/ui/Reveal.jsx';
@@ -9,7 +10,7 @@ import { ROUTES } from '../../constants/routes.js';
 import { createProperty } from '../../services/propertyService.js';
 
 function CreateProperty() {
-  const [formData, setFormData] = useState(emptyProperty);
+  const [formData, setFormData] = useState(emptyPropertyForm);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState({ type: '', message: '' });
   const navigate = useNavigate();

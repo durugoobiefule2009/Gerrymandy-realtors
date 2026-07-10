@@ -8,6 +8,7 @@ function OptimizedImage({
   sizes = '100vw',
   widths,
   width,
+  height,
   quality = 72,
   loading = 'lazy',
   fetchPriority,
@@ -35,6 +36,9 @@ function OptimizedImage({
       sizes={srcSet ? sizes : undefined}
       alt={alt}
       className={className}
+      // Intrinsic dimensions reserve layout space and prevent CLS.
+      width={width || undefined}
+      height={height || undefined}
       loading={loading}
       fetchPriority={fetchPriority}
       decoding={decoding}

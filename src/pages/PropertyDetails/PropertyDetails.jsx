@@ -12,6 +12,8 @@ import Modal from '../../components/ui/Modal.jsx';
 import LoadingSpinner from '../../components/ui/LoadingSpinner.jsx';
 import Button from '../../components/ui/Button.jsx';
 import Reveal from '../../components/ui/Reveal.jsx';
+import SEO from '../../components/seo/SEO.jsx';
+import { breadcrumbSchema, propertySchema } from '../../utils/jsonLd.js';
 import { ROUTES } from '../../constants/routes.js';
 import { recordPropertyView } from '../../services/analyticsService.js';
 import { getPropertyById } from '../../services/propertyService.js';
@@ -35,23 +37,58 @@ function PropertyDetails() {
   }, [id]);
 
   if (loading) {
-    return <div className="page-loading"><LoadingSpinner label="Loading property..." /></div>;
+    return (
+      <>
+        <SEO title="Loading Property" robots="noindex, nofollow" />
+        <div className="page-loading">
+          <LoadingSpinner label="Loading property..." />
+        </div>
+      </>
+    );
   }
 
   if (error || !property) {
     return (
-      <section className="section-pad page-section">
-        <div className="container not-found-inline">
-          <h1>Property Not Found</h1>
-          <p>The property you are looking for may have been sold or removed.</p>
-          <Button to={ROUTES.PROPERTIES} variant="primary">Back to Properties</Button>
-        </div>
-      </section>
+      <>
+        <SEO
+          title="Property Not Found"
+          description="The property you are looking for may have been sold or removed."
+          path={`/properties/${id}`}
+          robots="noindex, follow"
+        />
+        <section className="section-pad page-section">
+          <div className="container not-found-inline">
+            <h1>Property Not Found</h1>
+            <p>The property you are looking for may have been sold or removed.</p>
+            <Button to={ROUTES.PROPERTIES} variant="primary">Back to Properties</Button>
+          </div>
+        </section>
+      </>
     );
   }
 
+  const metaDescription =
+    property.description ||
+    `${property.title} for sale in ${property.location}. ${property.bedrooms} bed, ${property.bathrooms} bath.`;
+
   return (
     <>
+      <SEO
+        title={`${property.title} — ${property.location}`}
+        description={metaDescription.slice(0, 160)}
+        path={`/properties/${property.id}`}
+        image={property.image || undefined}
+        type="article"
+        keywords={[property.type, property.city, property.title, 'property for sale']}
+        jsonLd={[
+          propertySchema(property),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Properties', path: ROUTES.PROPERTIES },
+            { name: property.title, path: `/properties/${property.id}` },
+          ]),
+        ]}
+      />
       <section className="property-details section-pad" aria-labelledby="property-title">
         <div className="container">
           <Reveal>

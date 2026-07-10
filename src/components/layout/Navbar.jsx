@@ -75,6 +75,11 @@ function Navbar() {
           </ul>
 
           <div className="navbar__actions">
+            {!isAuthenticated && (
+              <Button to={ROUTES.REGISTER} variant="outline" size="small" onClick={closeMenu}>
+                Register
+              </Button>
+            )}
             <Button
               to={isAuthenticated ? ROUTES.DASHBOARD : ROUTES.LOGIN}
               variant="outline"

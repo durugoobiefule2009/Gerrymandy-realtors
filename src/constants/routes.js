@@ -8,6 +8,7 @@ export const ROUTES = {
   PRIVACY: '/privacy',
   TERMS: '/terms',
   LOGIN: '/login',
+  REGISTER: '/register',
   DASHBOARD: '/dashboard',
   MANAGE_PROPERTIES: '/dashboard/properties',
   CREATE_PROPERTY: '/dashboard/properties/new',

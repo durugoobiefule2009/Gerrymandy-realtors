@@ -5,10 +5,17 @@ import Hero from '../../components/home/Hero.jsx';
 import SearchBar from '../../components/home/SearchBar.jsx';
 import Testimonials from '../../components/home/Testimonials.jsx';
 import WhyChooseUs from '../../components/home/WhyChooseUs.jsx';
+import SEO from '../../components/seo/SEO.jsx';
+import { ROUTES } from '../../constants/routes.js';
 
 function Home() {
   return (
     <>
+      <SEO
+        title="Luxury Real Estate in Port Harcourt & Lagos"
+        description="Gerrymandy Realtors connects discerning buyers with verified luxury properties across Port Harcourt and Lagos. Browse duplexes, mansions, apartments and land."
+        path={ROUTES.HOME}
+      />
       <Hero />
       <SearchBar />
       <WhyChooseUs />

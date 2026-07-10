@@ -1,4 +1,6 @@
 import { FiArrowRight } from 'react-icons/fi';
+import SEO from '../../components/seo/SEO.jsx';
+import { breadcrumbSchema } from '../../utils/jsonLd.js';
 import AboutHighlights from '../../components/common/AboutHighlights.jsx';
 import OptimizedImage from '../../components/common/OptimizedImage.jsx';
 import TestimonialList from '../../components/common/TestimonialList.jsx';
@@ -15,6 +17,16 @@ import { testimonials } from '../../data/testimonials.js';
 function About() {
   return (
     <>
+      <SEO
+        title="About Us"
+        description={companyInfo.description}
+        path={ROUTES.ABOUT}
+        keywords={['about Gerrymandy Realtors', 'real estate company Port Harcourt', 'trusted realtor Nigeria']}
+        jsonLd={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'About', path: ROUTES.ABOUT },
+        ])}
+      />
       <PageHero
         eyebrow="About Us"
         title="About Gerrymandy Realtors"

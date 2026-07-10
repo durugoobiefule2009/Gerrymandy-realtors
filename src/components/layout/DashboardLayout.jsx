@@ -4,6 +4,7 @@ import { ROUTES } from '../../constants/routes.js';
 import { useAuth } from '../../context/AuthContext.jsx';
 import BrandLogo from '../common/BrandLogo.jsx';
 import DashboardTopNav from './DashboardTopNav.jsx';
+import SEO from '../seo/SEO.jsx';
 
 const sidebarLinks = [
   { to: ROUTES.DASHBOARD, label: 'Dashboard', icon: FiGrid },
@@ -25,6 +26,8 @@ function DashboardLayout() {
 
   return (
     <div className="dashboard-layout">
+      {/* Admin area is never indexed. */}
+      <SEO title="Admin Dashboard" robots="noindex, nofollow" />
       <aside className="dashboard-sidebar" aria-label="Admin navigation">
         <Link className="dashboard-sidebar__brand" to={ROUTES.DASHBOARD}>
           <BrandLogo />

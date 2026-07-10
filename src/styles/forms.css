@@ -56,6 +56,39 @@
   font-size: 0.74rem;
 }
 
+/* Password field with show/hide toggle */
+.password-field {
+  position: relative;
+  display: block;
+}
+
+.password-field__input {
+  padding-right: 44px;
+}
+
+.password-field__toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: color 200ms ease;
+}
+
+.password-field__toggle:hover,
+.password-field__toggle:focus-visible {
+  color: var(--color-gold-hover);
+}
+
 .form-status {
   font-size: 0.84rem;
   margin-bottom: 12px;

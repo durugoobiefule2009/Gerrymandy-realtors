@@ -1,14 +1,20 @@
 import { properties as initialProperties } from '../data/properties.js';
+import { normalizeProperties } from '../models/property.js';
 import { readStorage, writeStorage } from '../utils/storage.js';
 
 const PROPERTIES_KEY = 'gr_properties';
+
+// All data — mock today, scraped JSON tomorrow — flows through the canonical
+// property model. To import real listings, replace `initialProperties` above
+// with the scraped array; no other change is required.
+const seedProperties = normalizeProperties(initialProperties);
 
 function delay(ms = 500) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function getStore() {
-  return readStorage(PROPERTIES_KEY, initialProperties);
+  return readStorage(PROPERTIES_KEY, seedProperties);
 }
 
 function setStore(value) {
@@ -115,6 +121,20 @@ export async function getProperties(filters = {}) {
     results = results.filter((p) => p.bedrooms >= min);
   }
 
+  if (filters.bathrooms) {
+    const min = Number(filters.bathrooms);
+    results = results.filter((p) => p.bathrooms >= min);
+  }
+
+  if (filters.areaMin != null || filters.areaMax != null) {
+    results = results.filter((p) => {
+      const size = Number(String(p.area || '').replace(/[^0-9.]/g, '')) || 0;
+      if (filters.areaMin != null && size < filters.areaMin) return false;
+      if (filters.areaMax != null && size > filters.areaMax) return false;
+      return true;
+    });
+  }
+
   if (filters.availability) {
     results = results.filter((p) => p.availability === filters.availability);
   }
@@ -129,6 +149,28 @@ export async function getProperties(filters = {}) {
 
   if (filters.featured) {
     results = results.filter((p) => p.featured);
+  }
+
+  // Sorting — Task 7: Newest / Lowest price / Highest price / Featured.
+  switch (filters.sort) {
+    case 'price-asc':
+      results.sort((a, b) => a.priceValue - b.priceValue);
+      break;
+    case 'price-desc':
+      results.sort((a, b) => b.priceValue - a.priceValue);
+      break;
+    case 'featured':
+      results.sort((a, b) => Number(b.featured) - Number(a.featured));
+      break;
+    case 'newest':
+    default:
+      results.sort((a, b) => {
+        const aDate = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const bDate = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        if (bDate !== aDate) return bDate - aDate;
+        return b.id - a.id;
+      });
+      break;
   }
 
   const page = filters.page || 1;

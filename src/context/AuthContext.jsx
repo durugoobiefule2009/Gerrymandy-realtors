@@ -25,6 +25,8 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
+  const register = useCallback((details) => authService.register(details), []);
+
   const value = useMemo(
     () => ({
       user,
@@ -32,8 +34,9 @@ export function AuthProvider({ children }) {
       isAuthenticated: Boolean(user),
       login,
       logout,
+      register,
     }),
-    [user, loading, login, logout],
+    [user, loading, login, logout, register],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

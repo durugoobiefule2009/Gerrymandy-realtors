@@ -3,47 +3,19 @@ import Select from '../ui/Select.jsx';
 import Textarea from '../ui/Textarea.jsx';
 import ImageUpload from '../common/ImageUpload.jsx';
 import { propertyTypes } from '../../data/properties.js';
+import { emptyPropertyForm } from '../../models/property.js';
 
-export const emptyProperty = {
-  referenceNumber: '',
-  title: '',
-  price: '',
-  priceValue: '',
-  location: '',
-  city: 'Port Harcourt',
-  type: 'Duplex',
-  bedrooms: 3,
-  bathrooms: 3,
-  garage: 1,
-  area: '',
-  status: 'For Sale',
-  availability: 'available',
-  featured: false,
-  sold: false,
-  image: '',
-  imageUrls: '',
-  images: [],
-  description: '',
-  amenities: '',
-  specifications: {
-    yearBuilt: '',
-    floors: '',
-    parking: '',
-    furnishing: '',
-    titleDocument: '',
-  },
-};
-
-function PropertyForm({ data = emptyProperty, onChange, onSubmit, submitLabel = 'Save Property', loading }) {
+function PropertyForm({ data, onChange, onSubmit, submitLabel = 'Save Property', loading }) {
+  const formData = data ?? emptyPropertyForm();
   const handleChange = (field) => (event) => {
     const value = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
-    const nextData = { ...data, [field]: value };
+    const nextData = { ...formData, [field]: value };
     if (field === 'status') {
       nextData.sold = value === 'Sold';
       nextData.availability = value === 'Sold' ? 'sold' : 'available';
     }
     if (field === 'sold') {
-      nextData.status = value ? 'Sold' : data.status === 'Sold' ? 'For Sale' : data.status;
+      nextData.status = value ? 'Sold' : formData.status === 'Sold' ? 'For Sale' : formData.status;
       nextData.availability = value ? 'sold' : 'available';
     }
     onChange(nextData);
@@ -51,9 +23,9 @@ function PropertyForm({ data = emptyProperty, onChange, onSubmit, submitLabel = 
 
   const handleSpecificationChange = (field) => (event) => {
     onChange({
-      ...data,
+      ...formData,
       specifications: {
-        ...(data.specifications || {}),
+        ...(formData.specifications || {}),
         [field]: event.target.value,
       },
     });
@@ -61,34 +33,34 @@ function PropertyForm({ data = emptyProperty, onChange, onSubmit, submitLabel = 
 
   const handleImagesChange = (images) => {
     onChange({
-      ...data,
+      ...formData,
       images,
       image: images[0] || '',
     });
   };
 
-  const images = data.images?.length ? data.images : data.image ? [data.image] : [];
-  const amenitiesValue = Array.isArray(data.amenities) ? data.amenities.join(', ') : data.amenities || '';
-  const specs = data.specifications || {};
+  const images = formData.images?.length ? formData.images : formData.image ? [formData.image] : [];
+  const amenitiesValue = Array.isArray(formData.amenities) ? formData.amenities.join(', ') : formData.amenities || '';
+  const specs = formData.specifications || {};
 
   return (
     <form className="property-form" onSubmit={onSubmit}>
       <div className="property-form__grid">
-        <Input id="pf-reference" label="Reference Number" value={data.referenceNumber || ''} onChange={handleChange('referenceNumber')} placeholder="GR-PH-013" />
-        <Input id="pf-title" label="Title" required value={data.title} onChange={handleChange('title')} />
-        <Input id="pf-price" label="Display Price" required value={data.price} onChange={handleChange('price')} placeholder="₦220,000,000" />
-        <Input id="pf-priceValue" label="Price Value (number)" type="number" value={data.priceValue} onChange={handleChange('priceValue')} />
-        <Select id="pf-type" label="Property Type" value={data.type} onChange={handleChange('type')} options={propertyTypes} />
-        <Select id="pf-city" label="City" value={data.city} onChange={handleChange('city')} options={['Port Harcourt', 'Lagos']} />
-        <Input id="pf-location" label="Location" required value={data.location} onChange={handleChange('location')} />
-        <Input id="pf-bedrooms" label="Bedrooms" type="number" value={data.bedrooms} onChange={handleChange('bedrooms')} />
-        <Input id="pf-bathrooms" label="Bathrooms" type="number" value={data.bathrooms} onChange={handleChange('bathrooms')} />
-        <Input id="pf-garage" label="Garage" type="number" value={data.garage} onChange={handleChange('garage')} />
-        <Input id="pf-area" label="Area" value={data.area} onChange={handleChange('area')} placeholder="350 sqm" />
-        <Input id="pf-image" label="Main Image URL" value={data.image} onChange={handleChange('image')} />
-        <Select id="pf-status" label="Status" value={data.status} onChange={handleChange('status')} options={['For Sale', 'Sold', 'Reserved']} />
+        <Input id="pf-reference" label="Reference Number" value={formData.referenceNumber || ''} onChange={handleChange('referenceNumber')} placeholder="GR-PH-013" />
+        <Input id="pf-title" label="Title" required value={formData.title} onChange={handleChange('title')} />
+        <Input id="pf-price" label="Display Price" required value={formData.price} onChange={handleChange('price')} placeholder="₦220,000,000" />
+        <Input id="pf-priceValue" label="Price Value (number)" type="number" value={formData.priceValue} onChange={handleChange('priceValue')} />
+        <Select id="pf-type" label="Property Type" value={formData.type} onChange={handleChange('type')} options={propertyTypes} />
+        <Select id="pf-city" label="City" value={formData.city} onChange={handleChange('city')} options={['Port Harcourt', 'Lagos']} />
+        <Input id="pf-location" label="Location" required value={formData.location} onChange={handleChange('location')} />
+        <Input id="pf-bedrooms" label="Bedrooms" type="number" value={formData.bedrooms} onChange={handleChange('bedrooms')} />
+        <Input id="pf-bathrooms" label="Bathrooms" type="number" value={formData.bathrooms} onChange={handleChange('bathrooms')} />
+        <Input id="pf-garage" label="Garage" type="number" value={formData.garage} onChange={handleChange('garage')} />
+        <Input id="pf-area" label="Area" value={formData.area} onChange={handleChange('area')} placeholder="350 sqm" />
+        <Input id="pf-image" label="Main Image URL" value={formData.image} onChange={handleChange('image')} />
+        <Select id="pf-status" label="Status" value={formData.status} onChange={handleChange('status')} options={['For Sale', 'Sold', 'Reserved']} />
       </div>
-      <Textarea id="pf-description" label="Description" rows={4} value={data.description} onChange={handleChange('description')} />
+      <Textarea id="pf-description" label="Description" rows={4} value={formData.description} onChange={handleChange('description')} />
       <Textarea
         id="pf-amenities"
         label="Amenities"
@@ -99,11 +71,11 @@ function PropertyForm({ data = emptyProperty, onChange, onSubmit, submitLabel = 
       />
       <div className="property-form__toggles">
         <label className="form-checkbox">
-          <input type="checkbox" checked={data.featured} onChange={handleChange('featured')} />
+          <input type="checkbox" checked={formData.featured} onChange={handleChange('featured')} />
           Featured Listing
         </label>
         <label className="form-checkbox">
-          <input type="checkbox" checked={data.sold} onChange={handleChange('sold')} />
+          <input type="checkbox" checked={formData.sold} onChange={handleChange('sold')} />
           Mark as Sold
         </label>
       </div>
@@ -112,7 +84,7 @@ function PropertyForm({ data = emptyProperty, onChange, onSubmit, submitLabel = 
         id="pf-image-urls"
         label="Additional Image URLs"
         rows={3}
-        value={data.imageUrls || ''}
+        value={formData.imageUrls || ''}
         onChange={handleChange('imageUrls')}
         placeholder="One image URL per line"
       />
