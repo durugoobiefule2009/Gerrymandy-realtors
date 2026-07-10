@@ -98,11 +98,6 @@ function Login() {
           </Button>
         </form>
         <p className="auth-card__hint">Demo: admin@gerrymandyrealtors.com / admin123</p>
-        <div className="auth-card__actions">
-          <Button to={ROUTES.REGISTER} variant="outline">
-            Register
-          </Button>
-        </div>
         <p className="auth-card__switch">
           Don&apos;t have an account? <Link to={ROUTES.REGISTER}>Create one</Link>
         </p>
