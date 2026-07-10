@@ -7,12 +7,14 @@ import PropertyActions from '../../components/property/PropertyActions.jsx';
 import Amenities from '../../components/property/Amenities.jsx';
 import Specifications from '../../components/property/Specifications.jsx';
 import PropertyMap from '../../components/maps/PropertyMap.jsx';
+import SimilarProperties from '../../components/property/SimilarProperties.jsx';
 import InspectionRequestForm from '../../components/forms/InspectionRequestForm.jsx';
 import Modal from '../../components/ui/Modal.jsx';
 import LoadingSpinner from '../../components/ui/LoadingSpinner.jsx';
 import Button from '../../components/ui/Button.jsx';
 import Reveal from '../../components/ui/Reveal.jsx';
 import SEO from '../../components/seo/SEO.jsx';
+import { absoluteAssetUrl } from '../../utils/images.js';
 import { breadcrumbSchema, propertySchema } from '../../utils/jsonLd.js';
 import { ROUTES } from '../../constants/routes.js';
 import { recordPropertyView } from '../../services/analyticsService.js';
@@ -77,7 +79,7 @@ function PropertyDetails() {
         title={`${property.title} — ${property.location}`}
         description={metaDescription.slice(0, 160)}
         path={`/properties/${property.id}`}
-        image={property.image || undefined}
+        image={property.image ? absoluteAssetUrl(property.image) : undefined}
         type="article"
         keywords={[property.type, property.city, property.title, 'property for sale']}
         jsonLd={[
@@ -121,6 +123,8 @@ function PropertyDetails() {
       <Modal isOpen={inspectOpen} onClose={() => setInspectOpen(false)} title="Request Inspection">
         <InspectionRequestForm propertyTitle={property.title} />
       </Modal>
+
+      <SimilarProperties propertyId={property.id} />
     </>
   );
 }

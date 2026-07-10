@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { IMAGE_PLACEHOLDER, imageSrcSet, imageUrl, isOptimizableUrl } from '../../utils/images.js';
+import { memo, useState } from 'react';
+import { IMAGE_PLACEHOLDER, imageSrcSet, imageUrl } from '../../utils/images.js';
 
 function OptimizedImage({
   src,
@@ -21,8 +21,9 @@ function OptimizedImage({
   const optimizedSrc = width
     ? imageUrl(resolvedSrc, { width, quality })
     : imageUrl(resolvedSrc, { width: widths?.[0] || 800, quality });
-  const srcSet =
-    !width && !failed && isOptimizableUrl(src) ? imageSrcSet(src, widths, quality) : undefined;
+  const srcSet = !width && !failed ? imageSrcSet(resolvedSrc, widths, quality) : undefined;
+
+  const displaySrc = failed || !src ? IMAGE_PLACEHOLDER : optimizedSrc;
 
   const handleError = (event) => {
     setFailed(true);
@@ -31,12 +32,11 @@ function OptimizedImage({
 
   return (
     <img
-      src={optimizedSrc}
+      src={displaySrc}
       srcSet={srcSet}
       sizes={srcSet ? sizes : undefined}
       alt={alt}
       className={className}
-      // Intrinsic dimensions reserve layout space and prevent CLS.
       width={width || undefined}
       height={height || undefined}
       loading={loading}
@@ -48,4 +48,4 @@ function OptimizedImage({
   );
 }
 
-export default OptimizedImage;
+export default memo(OptimizedImage);

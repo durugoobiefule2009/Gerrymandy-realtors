@@ -2,6 +2,7 @@
 // JSON-stringified into a <script type="application/ld+json"> by <SEO />.
 
 import { SITE, SITE_URL, canonicalUrl } from '../constants/site.js';
+import { absoluteAssetUrl } from './images.js';
 import { companyInfo } from '../data/company.js';
 
 const SAME_AS = Object.values(companyInfo.social || {}).filter(Boolean);
@@ -104,7 +105,11 @@ export function propertySchema(property) {
     name: property.title,
     description: property.description,
     url: canonicalUrl(`/properties/${property.id}`),
-    image: property.images?.length ? property.images : property.image,
+    image: property.images?.length
+      ? property.images.map((src) => absoluteAssetUrl(src))
+      : property.image
+        ? absoluteAssetUrl(property.image)
+        : undefined,
     numberOfRooms: property.bedrooms || undefined,
     address: {
       '@type': 'PostalAddress',

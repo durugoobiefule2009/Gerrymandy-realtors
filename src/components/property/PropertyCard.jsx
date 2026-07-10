@@ -19,6 +19,8 @@ function PropertyCard({ property, delay }) {
             alt={`${property.title} in ${property.location}`}
             widths={CARD_WIDTHS}
             sizes={CARD_SIZES}
+            width={property.imageWidth}
+            height={property.imageHeight}
             loading="lazy"
           />
           <div className="property-card__badges">
