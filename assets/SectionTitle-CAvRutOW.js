@@ -1,0 +1,1 @@
+import{j as e}from"./index-C50iaFIC.js";import{R as c}from"./Reveal-DZGfEph2.js";function a({eyebrow:t,title:i,description:s,align:n="center",titleId:r}){return e.jsxs(c,{className:`section-title section-title--${n}`,children:[t&&e.jsx("p",{className:"section-title__eyebrow",children:t}),e.jsx("h2",{id:r,children:i}),s&&e.jsx("p",{children:s})]})}export{a as S};

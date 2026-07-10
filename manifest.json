@@ -1,0 +1,21 @@
+{
+  "name": "Gerrymandy Realtors — Luxury Real Estate",
+  "short_name": "Gerrymandy",
+  "description": "Verified luxury properties across Port Harcourt and Lagos.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#081018",
+  "theme_color": "#081018",
+  "lang": "en-NG",
+  "categories": ["business", "lifestyle", "real estate"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
