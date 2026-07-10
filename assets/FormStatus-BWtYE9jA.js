@@ -1,0 +1,1 @@
+import{j as r}from"./index-BHAeeMmp.js";function t({status:e}){return e?.message?r.jsx("p",{className:`form-status form-status--${e.type}`,role:"status","aria-live":"polite",children:e.message}):null}export{t as F};

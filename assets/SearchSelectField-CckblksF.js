@@ -1,0 +1,1 @@
+import{j as e}from"./index-BHAeeMmp.js";function n({id:s,label:a,icon:r,children:i,className:t=""}){return e.jsxs("label",{className:`search-bar__field ${t}`.trim(),htmlFor:s,children:[e.jsxs("span",{children:[r&&e.jsx(r,{"aria-hidden":"true"}),a]}),i]})}export{n as S};
